@@ -103,6 +103,19 @@ void calculatePercentage() {
                students[i].name, percentage);
     }
 }
+void lowAttendance() {
+    printf("\n--- Students Below 75%% Attendance ---\n");
+    for (int i = 0; i < count; i++) {
+        float percentage = 0;
+        if (students[i].total > 0) {
+            percentage = (float)students[i].present / students[i].total * 100;
+        }
+        if (percentage < 75) {
+            printf("%s: %.2f%%\n", students[i].name, percentage);
+        }
+    }
+}
+
 
 int main() {
     int choice;
